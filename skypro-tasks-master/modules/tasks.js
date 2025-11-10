@@ -9,3 +9,7 @@ export let tasks = [
         text: 'Выпить чай',
     },
 ]
+
+export const updateTasks = (newTasks) => {
+    tasks = newTasks
+}

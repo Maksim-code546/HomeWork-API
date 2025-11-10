@@ -1,7 +1,15 @@
 import { renderTasks } from './modules/renderTasks.js'
-import { tasks } from './modules/tasks.js'
+import { tasks, updateTasks } from './modules/tasks.js'
 
-renderTasks()
+fetch("https://wedev-api.sky.pro/api/v1/Maksim-Zubov/comments").then((response) => {
+    return response.json()
+})
+.then((data) => {
+    updateTasks(data.commentts)
+    renderTasks()
+})
+
+
 
 const button = document.getElementById('add')
 const input = document.getElementById('field')
